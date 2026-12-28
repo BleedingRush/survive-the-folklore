@@ -4,7 +4,7 @@ Stage 0 establishes the shared architecture for the single-place Roblox game. It
 
 ## Studio setup
 
-Open the supplied `Survive-the-Folklore-Stage-0.rbxlx` in Roblox Studio as a test copy. The built place includes all placement from `default.project.json`. No parts, models, RemoteEvents, or settings need to be added for the Stage 0 checks. If rebuilding from the source instead, use `rojo build default.project.json -o Survive-the-Folklore-Stage-0.rbxlx`.
+From the repository root, use `rojo build default.project.json -o Survive-the-Folklore-Stage-0.rbxlx` to generate the place file, then open it in Roblox Studio as a test copy. The build applies the placement in `default.project.json`. No parts, models, RemoteEvents, or settings need to be added for the Stage 0 checks.
 
 - `src/shared` → `ReplicatedStorage.Shared`
 - `src/server/Services` → `ServerScriptService.Services`
@@ -66,4 +66,4 @@ print("Stage 0 shared checks passed")
 
 - The server registers an endpoint with `Net.Event("RoundStateChanged")` or `Net.Function("SubmitVote")` before clients need it. Clients resolve existing replicated instances with the same calls. Handlers belong to the stage that implements the endpoint.
 - `StatusEffectTypes` exposes `StatusEffectIds` and `StatusEffectSpec`. Durations and modifiers are provisional. Stage 0 defines effects for consumers to look up.
-- `DataService.Load(userId)` uses defaults for an absent record and reports backend errors as a second return value. `DataService.Update(userId, transform)` updates the latest stored record atomically. The transform can run more than once, so keep it free of side effects and yields. Return `nil` from the transform to cancel. Gameplay stages will decide when to call these methods.
+- `DataService.Load(userId)` uses defaults for missing fields and returns `nil, error` for invalid stored values or backend failures. `DataService.Update(userId, transform)` updates the latest stored record atomically and also returns `nil, error` on failure. Return a full record or a partial table. Omitted fields, including individual `Stats` fields, are preserved. A supplied ownership list replaces the whole list. Return `nil` to cancel. The transform can run more than once, so keep it free of side effects and yields.

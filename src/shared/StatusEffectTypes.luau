@@ -14,12 +14,12 @@ local StatusEffectIds = table.freeze({
 
 export type StatusEffectId = keyof<typeof(StatusEffectIds)>
 export type EffectSpec = {
-	Id: StatusEffectId,
-	Duration: number,
-	Stacks: number,
-	Modifiers: { [string]: number },
-	Tags: { string },
-	Dispellable: boolean,
+	read Id: StatusEffectId,
+	read Duration: number,
+	read Stacks: number,
+	read Modifiers: { read [string]: number },
+	read Tags: { read string },
+	read Dispellable: boolean,
 }
 
 local function spec(id: StatusEffectId, duration: number, modifiers: { [string]: number }, tags: { string }, dispellable: boolean): EffectSpec
@@ -35,7 +35,7 @@ end
 
 -- Durations are provisional seconds. Movement modifiers are fractional deltas.
 -- These tags describe effects and are separate from CollectionService tags.
-local StatusEffectSpec = table.freeze({
+local specs: { [StatusEffectId]: EffectSpec } = {
 	Slow = spec("Slow", 3, { WalkSpeed = -0.4, JumpPower = -0.4 }, { "Movement" }, true),
 	Stun = spec("Stun", 2, { WalkSpeed = -1, JumpPower = -1 }, { "Movement", "Control" }, true),
 	Blind = spec("Blind", 3, {}, { "Vision" }, true),
@@ -46,7 +46,8 @@ local StatusEffectSpec = table.freeze({
 	CameraScramble = spec("CameraScramble", 3, {}, { "Vision" }, true),
 	StunImmune = spec("StunImmune", 3, {}, { "Immunity" }, false),
 	SpeedBuff = spec("SpeedBuff", 5, { WalkSpeed = 0.25 }, { "Movement" }, true),
-})
+}
+local StatusEffectSpec = table.freeze(specs)
 
 return table.freeze({
 	StatusEffectIds = StatusEffectIds,
