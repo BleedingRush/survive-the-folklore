@@ -1,0 +1,131 @@
+{
+  "name": "Survive the Folklore",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Services": {
+        "$path": "src/server/Services",
+        "$ignoreUnknownInstances": true
+      },
+      "MonsterKits": {
+        "$path": "src/server/MonsterKits",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": {
+        "$path": "src/shared",
+        "$ignoreUnknownInstances": true
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Client": {
+          "$className": "Folder",
+          "Controllers": {
+            "$path": "src/client/Controllers",
+            "$ignoreUnknownInstances": true
+          }
+        }
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "Maps": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Map_WhisperingPines": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Map_MidnightLlanos": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Map_OldPrague": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        }
+      },
+      "Monsters": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Wendigo": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Kappa": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "BabaYaga": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Chupacabra": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Kelpie": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Bunyip": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Golem": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Asanbosam": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Nuckelavee": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Tikbalang": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "Silbon": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        }
+      },
+      "Items": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "ActiveMap": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      },
+      "ActiveMonsters": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      },
+      "ActiveSurvivors": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      },
+      "DroppedItems": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
+    }
+  }
+}
